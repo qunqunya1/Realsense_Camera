@@ -1,0 +1,23 @@
+[Unit]
+Description=RealSense D405 Dual ROS2 Publisher (Delayed 10s)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=agi
+WorkingDirectory=/agibot/data/home/agi/realsense_camera
+Environment=HOME=/agibot/data/home/agi
+Environment=PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/bin
+Environment=CONDA_ENV_NAME=realsense-arm
+EnvironmentFile=-/agibot/data/home/agi/realsense_camera/systemd/realsense.env
+ExecStartPre=/bin/sleep 10
+ExecStart=/bin/bash /agibot/data/home/agi/realsense_camera/scripts/start_publishers_dual.sh
+Restart=always
+RestartSec=2
+
+# 可选：限制日志刷屏
+# Environment=RCUTILS_LOGGING_SEVERITY=INFO
+
+[Install]
+WantedBy=multi-user.target

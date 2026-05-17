@@ -1,0 +1,16 @@
+name: realsense-arm
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.10
+  - pip
+  - numpy>=1.24
+  - opencv>=4.8
+  - pyyaml
+  - setuptools
+  - wheel
+  - pip:
+      # ARM 上 pyrealsense2 轮子不一定可用；优先本机源码安装 librealsense + pyrealsense2
+      - pyrealsense2
+      # ROS2 Python 包通常由系统 apt 提供，这里不从 pip 安装 rclpy/sensor_msgs
